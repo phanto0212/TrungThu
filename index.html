@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙 Trung Thu Yêu Thương 🌙</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background with floating elements -->
+    <div class="floating-elements">
+        <div class="moon"></div>
+        <div class="star star-1"></div>
+        <div class="star star-2"></div>
+        <div class="star star-3"></div>
+        <div class="star star-4"></div>
+        <div class="star star-5"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="lantern lantern-1"></div>
+        <div class="lantern lantern-2"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="main-title">
+                <span class="moon-icon">🌙</span>
+                Tết Trung Thu
+                <span class="heart-icon">💕</span>
+            </h1>
+            <p class="subtitle">Gửi đến người con gái anh yêu</p>
+        </header>
+
+        <!-- Love Letter Section -->
+        <section class="love-letter">
+            <div class="letter-container">
+                <div class="letter-header">
+    <h2>💌 Thư Trung Thu</h2>
+</div>
+
+<div class="letter-content">
+    <p class="greeting">Em à,</p>
+    
+    <p> Trăng tròn chỉ có một lần mỗi tháng, còn em thì luôn ở trong tim anh mỗi ngày.</p>
+    
+    <p>Đêm nay nếu em có nhìn lên bầu trời, hãy coi ánh trăng kia như lời nhắn từ anh: "Anh nhớ em". Còn mấy ngôi sao xung quanh, thì coi như anh đang cố tình chớp mắt liên tục để gọi tên em vậy.</p>
+    
+    <p>Chúc em một Trung Thu vui vẻ và thật nhiều tiếng cười. Anh mong sớm có ngày được ngồi ăn bánh, ngắm trăng cùng em, và tất nhiên… giành luôn phần bánh ngon nhất cho em.</p>
+    
+    <p class="signature">
+        Yêu em,<br>
+        <span class="name">❤️ Cún</span>
+    </p>
+</div>
+                
+                <div class="letter-decorations">
+                    <span class="decoration">🏮</span>
+                    <span class="decoration">🥮</span>
+                    <span class="decoration">🏮</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Elements -->
+        <section class="interactive-section">
+            <div class="wishes-container">
+                <h3>🌟 Điều Ước Trung Thu</h3>
+                <div class="wish-input">
+                    <input type="text" id="wishInput" placeholder="Hãy gửi một điều ước của em..." maxlength="100">
+                    <button id="makeWish" class="wish-button">Gửi Điều Ước</button>
+                </div>
+                <div id="wishDisplay" class="wish-display"></div>
+            </div>
+
+            <div class="moon-phases">
+                <h3>🌙 Chu Kỳ Trăng & Tình Yêu</h3>
+                <div class="phases-container">
+                    <div class="phase active" data-phase="new">
+                        <div class="moon-phase new-moon"></div>
+                        <p>Tình yêu mới nảy sinh</p>
+                    </div>
+                    <div class="phase" data-phase="waxing">
+                        <div class="moon-phase waxing-moon"></div>
+                        <p>Tình cảm ngày càng sâu</p>
+                    </div>
+                    <div class="phase" data-phase="full">
+                        <div class="moon-phase full-moon"></div>
+                        <p>Tình yêu trọn vẹn</p>
+                    </div>
+                    <div class="phase" data-phase="waning">
+                        <div class="moon-phase waning-moon"></div>
+                        <p>Kỷ niệm mãi trong tim</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memory Gallery -->
+        <section class="memory-gallery">
+            <h3>📸 Kỷ Niệm Của Chúng Ta</h3>
+            <div class="gallery-container">
+                <div class="memory-card" data-memory="first-meet">
+                    <div class="memory-placeholder">
+                        <span class="memory-icon">💕</span>
+                        <p>Lần đầu gặp nhau</p>
+                        <div class="memory-image-container">
+                            <img class="memory-image" src="./Anh5.jpg" alt="Lần đầu gặp nhau">
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-card" data-memory="love-day">
+                    <div class="memory-placeholder">
+                        <span class="memory-icon">🌹</span>
+                        <p>Ngày ta yêu nhau</p>
+                        <div class="memory-image-container">
+                            <img class="memory-image" src="./Anh1.jpg" alt="Ngày ta yêu nhau">
+                        </div>
+                    </div>
+                    </div>
+                    <div class="memory-card" data-memory="birthday">
+                    <div class="memory-placeholder">
+                        <span class="memory-icon">🎂</span>
+                        <p>Sinh nhật của em</p>
+                        <div class="memory-image-container">
+                            <img class="memory-image" src="./Anh3.jpg" alt="Sinh nhật của em">
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-card" data-memory="first-trip">
+                    <div class="memory-placeholder">
+                        <span class="memory-icon">🏖️</span>
+                        <p>Chuyến đi đầu tiên</p>
+                        <div class="memory-image-container">
+                            <img class="memory-image" src="./Anh4.jpg" alt="Chuyến đi đầu tiên">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Background Music -->
+        <audio id="backgroundMusic" autoplay loop>
+            <source src="./nhac.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <!-- Music Player -->
+        <section class="music-section">
+            <div class="music-player">
+                <h3>🎵 Nhạc Trung Thu Lãng Mạn</h3>
+                <div class="player-controls">
+                    <button id="playBtn" class="play-button">🔊 Đang Phát Nhạc</button>
+                    <div class="song-info">
+                        <p id="songTitle">Nhạc Trung Thu Tình Yêu</p>
+                    </div>
+                </div>
+                <div class="music-visualizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gift Section -->
+        <section class="gift-section">
+            <h3>🎁 Món Quà Trung Thu</h3>
+            <div class="gift-container">
+                <div class="gift-box" id="giftBox">
+                    <div class="gift-lid"></div>
+                    <div class="gift-base"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow"></div>
+                </div>
+                <p class="gift-text">Nhấn vào hộp quà để mở nhé! 🎀</p>
+                <div id="giftContent" class="gift-content">
+                    <div class="gift-message">
+                        <h4>🥮 Bánh Trung Thu Tình Yêu</h4>
+                        <p>🥮 Bánh Trung Thu thì để trong tủ lạnh,<br>
+                           còn tình yêu anh thì để trong tim em.<br>
+                           Bánh hết hạn thì bỏ,<br>
+                           còn anh hết hạn… thì em vẫn phải giữ nha! 🤭</p>
+                        <div class="virtual-mooncake">
+                            <div class="mooncake">
+                                <div class="mooncake-pattern">囍</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="heart-animation">
+                <span class="heart">💖</span>
+                <span class="heart">💕</span>
+                <span class="heart">💖</span>
+            </div>
+            <p>Được tạo với tình yêu vô hạn • Trung Thu 2025</p>
+            <div class="lanterns-footer">
+                <span class="footer-lantern">🏮</span>
+                <span class="footer-lantern">🏮</span>
+                <span class="footer-lantern">🏮</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
