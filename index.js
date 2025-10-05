@@ -12,7 +12,11 @@ const moonPhases = document.querySelectorAll('.phase');
 const backgroundMusic = document.getElementById('backgroundMusic');
 
 // State variables
-let isGiftOpened =/* 
+let isGiftOpened = false;
+let isMusicPlaying = true; // Nhạc tự động phát
+let currentPhase = 0;
+
+/* 
 Website Trung Thu hoàn chỉnh với nhạc nền tự động! 🎵
 
 TÍNH NĂNG NHẠC:
@@ -25,10 +29,12 @@ TÍNH NĂNG NHẠC:
 - Nhấn nút music player để tạm dừng/phát
 - Một số trình duyệt có thể chặn autoplay, cần nhấn vào trang để kích hoạt nhạc
 
+GIFT BOX:
+- Nhấn vào hộp quà để mở/đóng
+- Có nhiều cách backup nếu không hoạt động
+
 Giờ nhấn vào thẻ kỷ niệm chỉ hiện thông báo và hiệu ứng trái tim thôi! 💕
-*/se;
-let isMusicPlaying = true; // Nhạc tự động phát
-let currentPhase = 0;
+*/0;
 
 // Romantic messages for different occasions
 const romanticMessages = [
@@ -59,6 +65,16 @@ document.addEventListener('DOMContentLoaded', function() {
     startBackgroundAnimations();
 });
 
+// Backup music initialization on window load
+window.addEventListener('load', function() {
+    setTimeout(() => {
+        if (!isMusicPlaying) {
+            console.log('Attempting backup music initialization...');
+            attemptAutoplay();
+        }
+    }, 1000);
+});
+
 // Setup event listeners
 function setupEventListeners() {
     // Wish functionality
@@ -70,7 +86,12 @@ function setupEventListeners() {
     });
 
     // Gift box functionality
-    giftBox.addEventListener('click', toggleGift);
+    if (giftBox) {
+        giftBox.addEventListener('click', toggleGift);
+        console.log('Gift box event listener added successfully');
+    } else {
+        console.error('Gift box element not found!');
+    }
 
     // Music player functionality
     playBtn.addEventListener('click', toggleMusic);
@@ -127,7 +148,7 @@ function displayWish(wish) {
     wishDisplay.innerHTML = `
         <div class="wish-content">
             <h4>💫 Điều ước của em:</h4>
-            <p>Anh biết ngay là vợ muốn cao 1m51 mà! 😆 Thôi cao m49,5 thôi không là phải thay hết tủ quần áo đấy 😇 </p>
+            <p>Anh biết ngay là vợ muốn cao 1m51 mà! 😆 Nhưng thôi, 1m49,5 cho dễ thương, cao thêm là hết được gọi ‘bé yêu’ mà thành ‘chị đại’ luôn đó nha! 🤭</p>
             <small>— Yêu em nhiều lắm! ❤️</small>
         </div>
     `;
@@ -146,6 +167,7 @@ function displayWish(wish) {
 
 // Toggle gift box
 function toggleGift() {
+    console.log('Gift box clicked! Current state:', isGiftOpened);
     if (!isGiftOpened) {
         openGift();
     } else {
@@ -155,8 +177,25 @@ function toggleGift() {
 
 // Open gift animation
 function openGift() {
-    giftLid.style.transform = 'translateX(-50%) translateY(-30px) rotateZ(-15deg)';
-    giftContent.classList.add('show');
+    console.log('Opening gift...');
+    const giftLid = document.querySelector('.gift-lid');
+    const giftContent = document.getElementById('giftContent');
+    
+    console.log('Gift lid found:', giftLid);
+    console.log('Gift content found:', giftContent);
+    
+    if (giftLid) {
+        giftLid.style.transform = 'translateX(-50%) translateY(-30px) rotateZ(-15deg)';
+        console.log('Gift lid animated');
+    }
+    
+    if (giftContent) {
+        giftContent.classList.add('show');
+        giftContent.style.display = 'block';
+        giftContent.style.maxHeight = '500px';
+        console.log('Gift content shown, classes:', giftContent.classList.toString());
+    }
+    
     isGiftOpened = true;
     
     // Create celebration effect
@@ -169,15 +208,48 @@ function openGift() {
 
 // Close gift
 function closeGift() {
-    giftLid.style.transform = 'translateX(-50%) translateY(0) rotateZ(0)';
-    giftContent.classList.remove('show');
+    console.log('Closing gift...');
+    const giftLid = document.querySelector('.gift-lid');
+    const giftContent = document.getElementById('giftContent');
+    
+    if (giftLid) {
+        giftLid.style.transform = 'translateX(-50%) translateY(0) rotateZ(0)';
+    }
+    
+    if (giftContent) {
+        giftContent.classList.remove('show');
+    }
+    
     isGiftOpened = false;
 }
 
 // Initialize music
 function initializeMusic() {
     if (backgroundMusic) {
-        // Xử lý autoplay policy của trình duyệt
+        // Set properties first
+        backgroundMusic.volume = 0.5;
+        backgroundMusic.loop = true;
+        backgroundMusic.preload = 'auto';
+        
+        // Multiple attempts to ensure music plays
+        attemptAutoplay();
+        
+        // Fallback: try again after short delay
+        setTimeout(attemptAutoplay, 500);
+        setTimeout(attemptAutoplay, 1000);
+        
+        // Listen for any user interaction to enable music
+        document.addEventListener('click', enableMusic, { once: false });
+        document.addEventListener('keydown', enableMusic, { once: false });
+        document.addEventListener('touchstart', enableMusic, { once: false });
+        document.addEventListener('mousemove', enableMusic, { once: true });
+        document.addEventListener('scroll', enableMusic, { once: true });
+    }
+}
+
+// Attempt to autoplay
+function attemptAutoplay() {
+    if (backgroundMusic && !isMusicPlaying) {
         const playPromise = backgroundMusic.play();
         
         if (playPromise !== undefined) {
@@ -186,21 +258,15 @@ function initializeMusic() {
                 isMusicPlaying = true;
                 updateMusicUI();
                 startMusicAnimation();
+                console.log('🎵 Music started successfully!');
                 setTimeout(() => {
                     showNotification('🎵 Nhạc nền đã tự động phát! Enjoy! 💕');
-                }, 3000);
+                }, 2000);
             }).catch(error => {
-                // Autoplay bị chặn, cần tương tác của người dùng
-                console.log('Autoplay prevented:', error);
-                showNotification('🎵 Nhấn vào đây để phát nhạc! 🎶');
-                
-                // Thêm event listener để phát nhạc khi có tương tác
-                document.addEventListener('click', enableMusic, { once: true });
+                // Autoplay bị chặn
+                console.log('Autoplay prevented, waiting for user interaction:', error);
             });
         }
-        
-        // Cập nhật volume
-        backgroundMusic.volume = 0.5;
     }
 }
 
@@ -212,6 +278,9 @@ function enableMusic() {
             updateMusicUI();
             startMusicAnimation();
             showNotification('🎵 Nhạc đã bắt đầu phát! 💕');
+            console.log('🎵 Music enabled by user interaction!');
+        }).catch(error => {
+            console.log('Failed to enable music:', error);
         });
     }
 }
@@ -238,11 +307,13 @@ function toggleMusic() {
 // Update music UI
 function updateMusicUI() {
     if (isMusicPlaying) {
-        playBtn.textContent = '⏸️ Tạm Dừng';
+        playBtn.textContent = '🔊 Đang Phát Nhạc';
         playBtn.style.background = 'linear-gradient(45deg, #4caf50, #8bc34a)';
+        songTitle.textContent = 'Nhạc Trung Thu Tình Yêu ♪';
     } else {
-        playBtn.textContent = '▶️ Phát Nhạc';
+        playBtn.textContent = '🔇 Nhấn Để Phát Nhạc';
         playBtn.style.background = 'linear-gradient(45deg, #ff6b6b, #e91e63)';
+        songTitle.textContent = 'Nhạc chưa phát';
     }
 }
 
@@ -337,6 +408,13 @@ function showWelcomeMessage() {
     setTimeout(() => {
         showNotification('Chào em yêu! Anh đã chuẩn bị món quà Trung Thu đặc biệt này 💖');
     }, 2000);
+    
+    // Check music status after a while
+    setTimeout(() => {
+        if (!isMusicPlaying) {
+            showNotification('🎵 Nhấn vào bất kỳ đâu để phát nhạc nền nhé! 🎶');
+        }
+    }, 5000);
 }
 
 // Show notification
@@ -714,6 +792,32 @@ window.addEventListener('scroll', () => {
         element.style.transform = `translateY(${scrolled * speed}px)`;
     });
 });
+
+// Test DOM và gift box functionality
+setTimeout(() => {
+    const giftBoxTest = document.getElementById('giftBox');
+    const giftContentTest = document.getElementById('giftContent');
+    
+    console.log('DOM Test - Gift box:', giftBoxTest);
+    console.log('DOM Test - Gift content:', giftContentTest);
+    
+    if (giftContentTest) {
+        console.log('Gift content current classes:', giftContentTest.classList.toString());
+        console.log('Gift content current style:', giftContentTest.style.cssText);
+    }
+    
+    // Test manual opening
+    window.testOpenGift = function() {
+        if (giftContentTest) {
+            giftContentTest.classList.add('show');
+            giftContentTest.style.maxHeight = '500px';
+            giftContentTest.style.display = 'block';
+            console.log('Manual test - Gift opened');
+        }
+    };
+    
+    console.log('Type testOpenGift() in console to manually test');
+}, 2000);
 
 console.log('🌙 Trang web Trung Thu đã sẵn sàng! Chúc em một mùa Trung Thu thật ngọt ngào! 💕');
 
